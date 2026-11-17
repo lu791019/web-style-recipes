@@ -25,12 +25,28 @@
 
 ## 安裝
 
+**方法一：用 `skills` 工具安裝（建議）**
+
+```bash
+npx skills add lu791019/web-style-recipes
+```
+
+想先看會裝什麼、不實際安裝：
+
+```bash
+npx skills add lu791019/web-style-recipes --list
+```
+
+注意指令是 `npx skills add <GitHub 帳號>/<repo>`。這個 repo 沒有發佈成 npm 套件，直接打 `npx web-style-recipes` 會找不到。
+
+**方法二：clone 後做符號連結（想跟著 repo 更新、或要自己改內容時用）**
+
 ```bash
 git clone https://github.com/lu791019/web-style-recipes.git ~/web-style-recipes
 ln -s ~/web-style-recipes ~/.claude/skills/web-style-recipes
 ```
 
-開新的 Claude Code session 後生效。
+兩種方法都是開新的 Claude Code session 後生效。
 
 ## 用法
 
