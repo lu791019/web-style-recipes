@@ -44,7 +44,7 @@
 - **動法**：線一筆一筆畫出來；字照書寫順序出現；偶爾有粉塵。
 - **適合**：教學、教程、課堂、簡化解說。
 - **可借的出處**：待查。
-- **網頁做法**：SVG 描線＋`feTurbulence`／`feDisplacementMap` 讓線緣粗糙；底色加一層低透明度雜訊。
+- **網頁做法**：SVG 描線＋`feTurbulence`／`feDisplacementMap` 讓線緣粗糙；底色加一層低透明度雜訊。擋住後景的底色塊要跟著該物件的線一起出現（線畫到一半才淡入），不然線還沒畫，深色塊先浮出來（2026-11-22 實測）。
 - **prompt**：`chalkboard drawing: dark green board with faint eraser smudges, white chalk outlines with grainy broken edges, color only on one or two accents, hand-lettered labels, educational and hand-drawn`
 
 ## 平面與印刷
