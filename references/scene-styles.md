@@ -1,14 +1,15 @@
-# 場景畫風庫：同一個場景的 27 種畫風
+# 場景畫風庫：同一個場景的 32 種畫風
 
 > 2026-11-22 建。來源：Dex 提供的〈10 Claude Animation Styles〉教學文件（同一張「紅色敞篷車開過城市街道」的圖改成十種畫風，再做成動畫）。本檔是改寫整理，描述、prompt 與網頁做法用我們自己的話。原文沒有給每種畫風的歷史出處；下面「可借的出處」只寫本 skill 已查證過的條目（`aesthetics.md` 的 A 編號），寫「待查」的照核心原則 6，開工前先查一件代表作。
 > S11 來源：Instagram @automance_ 的 Reel（2026-11-22）。
 > S12–S26 來源：Instagram @vec3.motion（同一場追逐戲換十種畫風）與 @anylancer（一顆彈珠連鎖反應穿過十個世界）的 Reel（2026-11-22 讀取）。兩支各十種，與既有條目重疊的不另開編號，見下方「別名對照」；示範場景用自己的，不沿用原片的遊戲角色或第三方產品。
 > S27 來源：Instagram @githubsignals 介紹的開源專案 JDhruv14/line-art-animation（MIT，2026-11-22 讀取）。
-> 編號寫成 `S01`–`S27`，避免和配方 01–11、美學 A01–A20 撞號。
+> S28–S32 來源：Higgsfield 的 Notion 教學〈10 Animation Styles in Claude — Genjutsu and 3D Jutsu〉（2026-11-22 讀取）裡的畫風名單；描述與 prompt 是我們自己寫的。
+> 編號寫成 `S01`–`S32`，避免和配方 01–11、美學 A01–A20 撞號。
 
 ## 這份跟另外兩份的差別
 
-| | 配方 `styles/01-11` | 美學 `aesthetics.md` A01–A20 | 本檔 S01–S27 |
+| | 配方 `styles/01-11` | 美學 `aesthetics.md` A01–A20 | 本檔 S01–S32 |
 |---|---|---|---|
 | 是什麼 | 能玩的互動首頁做法 | 有出處的視覺語言 | 換到同一個場景上的「畫風」，每種都附動法 |
 | 主要產出 | 單一 HTML | 配方的皮、brief 的參考 | 靜態畫面的 prompt＋動畫方向，組成一套風格包 |
@@ -35,6 +36,21 @@
 | Voxel、方塊世界 | S25 體素 | 有凸點的是 S03 |
 | LEGO 風 | S03 積木玩具 | 商標注意見 S03 |
 | 像素特效、遊戲特效、受擊與技能特效 | S04 像素＋`pixel-fx` skill | 特效與動作時序交 `pixel-fx` |
+| Hologram | S28 全息投影 | |
+| Blueprint | S29 藍圖 | |
+| Anime Cel、Hand-Painted Cel、Graphic Cel、Outline-free Cel、Cel-Shaded CG Anime | S30 賽璐珞動畫 | 無描線的版本就把描線拿掉 |
+| Knitted Yarn World | S31 毛線編織 | |
+| Felt Puppet Stop Motion | S32 不織布偶停格 | |
+| Cyberpunk Neon | A08 合成波 | 加雨夜、招牌與反光地面 |
+| Thermal Cam | 配方 02 熱感應的視覺 | |
+| Isometric | A18 等距 | |
+| ASCII Terminal | S23 ASCII 字元 | |
+| Watercolor | S22 動畫水彩 | |
+| Rounded Toy CGI | S12 搪膠公仔 3D、S10 解說 3D | |
+| Chunky Textured Low-Poly、Retro Game 3D | A19 低多邊形、S06 早期 3D 主機風 | |
+| Comic 3D | S02 漫畫 | 3D 模型加粗外框與網點 |
+| Nighttime Anime Pixel Art | S04 像素 | 夜景、霓虹與月光的像素版 |
+| Gouache、Painterly 3D 這類畫筆質感的 3D | 暫無對應，待查 | 要用時先查一件代表作再寫成新條目 |
 
 ---
 
@@ -97,6 +113,23 @@
 - **網頁做法**：直接用它的 `lib/`（四個無依賴 TypeScript 模組：`ink.ts` 畫線、`gait.ts` 算步態、`motion.ts` 彈簧擺錘、`daynight.ts` 日夜配色），MIT 可以搬，保留授權聲明。墨色用 `currentColor`、紙用一個 class，日夜一次換色；元件是一張卡，頁面背景不跟著變。先做一個人給人看過，再做整條街。
 - **prompt**：`animated ink line illustration: one thin slightly wobbly pen line on warm paper, faceless figures recognised by hats and hair, limbs drawn as two open strokes, street buildings drawn flat as elevations with rich tile and lattice detail, one or two small flat colour accents`
 
+
+### S28 全息投影 Hologram
+- **看得見**：深色底；物件是半透明的青藍光體，邊緣最亮、內部淡；水平掃描線穿過；偶爾整體錯位一兩像素；底部有投影台的光圈。
+- **動法**：掃描線由下往上走；整體微微閃爍，偶爾斷訊一格再恢復；物件慢慢自轉。
+- **適合**：科技發表、未來介面、資料視覺化的主視覺。
+- **可借的出處**：待查（相近：S14 線框 3D 是網格線，本條是半透明的發光體）。
+- **網頁做法**：three.js 用 Fresnel 邊緣光（`ShaderMaterial` 依視角算亮度）＋`AdditiveBlending`；掃描線是一張捲動的條紋貼圖；斷訊用偶發的 `translateX` 抖動。
+- **prompt**：`hologram rendering: translucent cyan light-forms brightest at the edges, faint interiors, horizontal scanlines drifting upward, occasional one-frame glitch offset, a glowing projector ring below, dark surroundings`
+
+### S29 藍圖 Blueprint
+- **看得見**：普魯士藍底；白色或淡藍細線畫成工程圖：正視、側視、剖面；有尺寸標註線、箭頭、格線、手寫風的編號註記。
+- **動法**：線照工程繪圖順序畫出來（外框→細節→標註）；標註數字跳出；可從平面圖「立起來」變成 3D 線框。
+- **適合**：產品原理、架構說明、「怎麼做出來的」。
+- **可借的出處**：工程藍曬圖（cyanotype 藍圖，19 世紀末起用於建築與機械圖）。
+- **網頁做法**：SVG 細線＋`stroke-dashoffset` 依序描；格線是重複背景；標註用等寬字型。
+- **prompt**：`engineering blueprint: Prussian-blue paper, thin white technical linework in front, side and section views, dimension lines with arrows, a faint grid, small handwritten callout numbers`
+
 ## 平面與印刷
 
 ### S02 漫畫 Comic Art
@@ -155,6 +188,15 @@
 - **可借的出處**：南宋馬遠（「馬一角」，主景放一角、其餘留白）。
 - **網頁做法**：SVG 粗細變化的筆觸路徑描出來；暈墨用 `feGaussianBlur` 的淡邊；紙紋一層；紅色只給一處。
 - **prompt**：`Chinese ink wash painting: varied black ink strokes on off-white rice paper, wide empty space, faint distant mountains, dry-brush streaks, a single vermilion seal or red object`
+
+
+### S30 賽璐珞動畫 Cel Anime
+- **看得見**：乾淨的黑色描線；角色上色只分亮面與暗面兩階（硬邊陰影）；高光是一小塊白；背景可以是較細緻的手繪；3D 版是卡通著色（cel-shaded）的模型，看起來像 2D。
+- **動法**：一拍二或一拍三（12 或 8 fps）的有限動畫；動作有關鍵姿勢的停頓；速度線、表情符號誇張化。
+- **適合**：故事、角色介紹、年輕向社群內容。
+- **可借的出處**：日本電視動畫的賽璐珞上色（待查一件具體作品；prompt 不寫工作室或作者名）。
+- **網頁做法**：2D 用 SVG 平塗兩階；3D 用 three.js `MeshToonMaterial`＋兩階漸層貼圖＋外框（背面放大一點塗黑）；動畫時間取整到 1/12 秒。
+- **prompt**：`cel-shaded anime look: clean black line art, flat two-tone shading with hard shadow edges, small white highlights, detailed painted background, limited animation on twos`
 
 ## 遊戲與玩具
 
@@ -215,6 +257,23 @@
 - **可借的出處**：待查（相近：S04 像素是 2D 格子、S03 積木玩具有凸點與塑膠光，本條是無凸點的啞光方塊）。
 - **網頁做法**：three.js `InstancedMesh` 一個方塊幾何畫全部；`flatShading`、`NearestFilter`；進場依高度錯開時間。
 - **prompt**：`voxel art: the whole world built from equal-sized small cubes, each face a flat colour with three-tone face shading, stair-stepped edges, low-resolution sandbox-game 3D, clean daylight`
+
+
+### S31 毛線編織 Knitted Yarn
+- **看得見**：所有東西都是毛線織的：看得到一排排 V 字針目、毛線的絨毛與粗細；顏色是毛線的飽和但柔和；邊緣是收針的弧線；光很柔，像拍桌上的手作。
+- **動法**：停格感（8～12 fps）；物件移動時針目紋理跟著物件走、不會滑；偶爾一根線頭晃動。
+- **適合**：冬季、溫暖、手作品牌、療癒內容。
+- **可借的出處**：待查（相近：S16 十字繡是平面繡布，本條是立體的編織物）。
+- **網頁做法**：three.js 模型貼一張 V 字針目的法線貼圖＋絨毛用 `sheen`；2D 版用重複的 V 形圖案沿物件方向排。
+- **prompt**：`knitted yarn world: every object made of knitted wool with visible rows of V-shaped stitches, fuzzy fibres, soft saturated yarn colours, cast-off edges, soft tabletop lighting, stop-motion feel`
+
+### S32 不織布偶停格 Felt Puppet
+- **看得見**：角色和場景用不織布、毛氈剪縫：表面有毛絨顆粒、邊緣有縫線；眼睛是鈕扣或小圓布；比例圓胖；看得到一點點手工的不對稱。
+- **動法**：停格動畫（12 fps），每格位置有極小的抖動；表情靠換一塊布（嘴形、眉毛）而不是變形。
+- **適合**：兒童、溫馨品牌、教學角色、節日。
+- **可借的出處**：毛氈與布偶停格動畫（待查一件具體作品）；相近 A05 黏土 3D（本條是布，不會被擠壓變形）。
+- **網頁做法**：three.js 圓胖幾何＋毛氈材質（高 `roughness`、`sheen`、雜訊法線）；縫線是沿邊緣的短虛線；時間取整到 1/12 秒並加每格微抖。
+- **prompt**：`felt puppet stop-motion: characters and sets cut and stitched from felt with fuzzy surface texture, visible edge stitching, button eyes, chubby proportions, slight handmade asymmetry, frame-by-frame jitter`
 
 ## 3D 與電影
 
@@ -303,3 +362,8 @@
 | S25 | 體素 | 一塊塊堆 | 三個面明暗不同 |
 | S26 | 1930 橡皮管卡通 | 全體跟拍子彈 | 不出現任何既有卡通角色 |
 | S27 | 墨線生活插畫 | 算出來的步態 | 腳不滑、四肢是開口雙線 |
+| S28 | 全息投影 | 掃描、閃斷 | 邊緣最亮、內部透明 |
+| S29 | 藍圖 | 照繪圖順序描 | 有尺寸標註，線是白或淡藍 |
+| S30 | 賽璐珞動畫 | 一拍二 | 陰影只有一階、邊是硬的 |
+| S31 | 毛線編織 | 停格、針目跟著走 | 看得到 V 字針目 |
+| S32 | 不織布偶停格 | 12 fps 微抖 | 表情換布片，不變形 |
