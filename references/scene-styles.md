@@ -1,12 +1,14 @@
-# 場景畫風庫：同一個場景的 11 種畫風
+# 場景畫風庫：同一個場景的 27 種畫風
 
 > 2026-11-22 建。來源：Dex 提供的〈10 Claude Animation Styles〉教學文件（同一張「紅色敞篷車開過城市街道」的圖改成十種畫風，再做成動畫）。本檔是改寫整理，描述、prompt 與網頁做法用我們自己的話。原文沒有給每種畫風的歷史出處；下面「可借的出處」只寫本 skill 已查證過的條目（`aesthetics.md` 的 A 編號），寫「待查」的照核心原則 6，開工前先查一件代表作。
 > S11 來源：Instagram @automance_ 的 Reel（2026-11-22）。
-> 編號寫成 `S01`–`S11`，避免和配方 01–11、美學 A01–A20 撞號。
+> S12–S26 來源：Instagram @vec3.motion（同一場追逐戲換十種畫風）與 @anylancer（一顆彈珠連鎖反應穿過十個世界）的 Reel（2026-11-22 讀取）。兩支各十種，與既有條目重疊的不另開編號，見下方「別名對照」；示範場景用自己的，不沿用原片的遊戲角色或第三方產品。
+> S27 來源：Instagram @githubsignals 介紹的開源專案 JDhruv14/line-art-animation（MIT，2026-11-22 讀取）。
+> 編號寫成 `S01`–`S27`，避免和配方 01–11、美學 A01–A20 撞號。
 
 ## 這份跟另外兩份的差別
 
-| | 配方 `styles/01-11` | 美學 `aesthetics.md` A01–A20 | 本檔 S01–S10 |
+| | 配方 `styles/01-11` | 美學 `aesthetics.md` A01–A20 | 本檔 S01–S27 |
 |---|---|---|---|
 | 是什麼 | 能玩的互動首頁做法 | 有出處的視覺語言 | 換到同一個場景上的「畫風」，每種都附動法 |
 | 主要產出 | 單一 HTML | 配方的皮、brief 的參考 | 靜態畫面的 prompt＋動畫方向，組成一套風格包 |
@@ -19,6 +21,20 @@
 - 構圖、主角數量、主角輪廓、畫面比例一律不動，只換線條、色彩、材質、光線。
 - 一個畫風一句「看得見」的描述就夠；描述越長越容易和其他畫風混在一起。
 - 動作要跟著這個畫風的「材料」動：粉筆是被畫出來的、像素是一格一格跳的、積木是卡進去的。
+
+## 別名對照（名字對不到編號時先查這裡）
+
+| 常見叫法 | 用哪一條 | 補充 |
+|---|---|---|
+| Claymation、黏土動畫 | A05 黏土 3D | 停格感：12 fps、指紋與壓痕 |
+| Paper Cut-out、剪紙、紙雕 | A10 紙張拼貼 | 分層剪紙要加每層的投影，整頁像立體書一層層翻起 |
+| Bauhaus Shapes | A14 包浩斯 | 人物也拆成圓、方、三角 |
+| 太空科普扁平（常被叫成 Kurzgesagt 風） | S07 扁平向量 | 深藍星空、行星帶光環與柔光；prompt 不寫工作室名 |
+| 3D Movie Style、皮克斯感 | S09 CGI 電影感＋S10 解說 3D | 白天、圓潤、材質精緻；prompt 不寫工作室名 |
+| Wireframe | S14 線框 3D | 2D 發光輪廓是 S01 |
+| Voxel、方塊世界 | S25 體素 | 有凸點的是 S03 |
+| LEGO 風 | S03 積木玩具 | 商標注意見 S03 |
+| 像素特效、遊戲特效、受擊與技能特效 | S04 像素＋`pixel-fx` skill | 特效與動作時序交 `pixel-fx` |
 
 ---
 
@@ -48,6 +64,39 @@
 - **網頁做法**：SVG 描線＋`feTurbulence`／`feDisplacementMap` 讓線緣粗糙；底色加一層低透明度雜訊。擋住後景的底色塊要跟著該物件的線一起出現（線畫到一半才淡入），不然線還沒畫，深色塊先浮出來（2026-11-22 實測）。
 - **prompt**：`chalkboard drawing: dark green board with faint eraser smudges, white chalk outlines with grainy broken edges, color only on one or two accents, hand-lettered labels, educational and hand-drawn`
 
+
+### S13 鉛筆翻頁本 Pencil Flipbook
+- **看得見**：米白紙、看得到紙纖維；石墨鉛筆線，同一條輪廓描了兩三次沒擦乾淨；只有灰階，最多一處淡淡上色；角落寫著頁碼（p.21）。
+- **動法**：12 fps 左右，一拍兩格；每一格線條都重描，所以靜止的東西也在微微抖（線條「沸騰」）；換頁時頁碼跟著跳，偶爾看得到下一頁透上來的淡影。
+- **適合**：故事開場、手作感教學、「從草稿到成品」的過程片。
+- **可借的出處**：待查（翻頁書與動畫鉛筆稿）。
+- **網頁做法**：同一份路徑每格加不同種子的小位移（`feTurbulence` 換 `seed`）再畫，製造沸騰；背景一層紙紋；用 `steps(12)` 或 `render(t)` 取整到 1/12 秒。
+- **prompt**：`pencil flipbook animation frame: graphite lines on off-white paper with visible fibre, outlines traced two or three times, greyscale only, a handwritten page number in the corner, rough animator's pencil test feel`
+
+### S14 線框 3D Wireframe 3D
+- **看得見**：黑或深綠底；所有物件只剩三角面的邊，綠色或青色單色線；遠的線比較暗；看得到格線地面；像早期電腦圖學或雷達螢幕。
+- **動法**：攝影機慢慢繞；物件的頂點先一個個亮起、邊再連上；掃描線或雷達掃過時線條變亮。
+- **適合**：科技、資料、資安、「系統在算」的畫面。
+- **可借的出處**：待查（相近：S01 發光線稿；本條是 3D 的網格，不是 2D 的輪廓）。
+- **網頁做法**：three.js `WireframeGeometry`／`EdgesGeometry`＋`LineBasicMaterial`，加霧讓遠的線變暗；後製加一點 bloom。
+- **prompt**：`wireframe 3D rendering: every object reduced to the edges of its polygon mesh, single-colour green lines on near-black, a receding grid floor, distant lines dimmer, early computer-graphics feel`
+
+### S21 火柴人塗鴉 Stickman
+- **看得見**：白紙；一條黑筆畫出圓頭、單線四肢的小人；背景是幾筆就交代的物件（太陽、雲、箱子、坡道）；線有手抖；只有一個顏色點綴（例如紅球）。
+- **動法**：動作誇張、彈性大；線條像剛畫上去的；碰撞有「碰」的小星號；整體好笑。
+- **適合**：輕鬆解說、梗圖式內容、連鎖反應。
+- **可借的出處**：待查（相近：S08 極簡線條，本條要的是手抖與幽默，不是高級感）。
+- **網頁做法**：SVG 細線＋`feDisplacementMap` 微抖；人物用骨架（幾個關節點）驅動，四肢就是兩點連線。
+- **prompt**：`hand-drawn stickman doodle: round-headed stick figures in black pen on white paper, a few quick props like a sun, clouds and boxes, slightly wobbly lines, one red accent object, playful and funny`
+
+### S27 墨線生活插畫 Ink Line Life
+- **看得見**：暖白紙上一支細墨筆畫到底；人物沒有臉、比例修長，靠帽子和髮型辨認；四肢是兩條沒接起來的開口線；建築畫成正立面、細節多（瓦片、格柵、招牌）；只用一兩個平塗小色塊（紅燈籠、靛藍和服）。夜晚整張反轉成靛藍紙、淡色墨線，窗戶發暖光。
+- **動法**：走路是算出來的：踩地的腳不滑、身體在每一步上升又下沉、衣襬跟著膝蓋開合；袖子、圍巾、燈籠掛在彈簧或擺錘上晃；滑鼠移動就是風；點人物會回應（脫帽、鞠躬），不是跳出按鈕。日夜循環時人照正常速度走，只壓縮來人的頻率與天色。
+- **適合**：品牌插畫元件、首頁的「活著的街景」、旅遊或在地內容、溫和的說故事。
+- **可借的出處**：JDhruv14/line-art-animation（MIT，2026-11-22 讀取；Instagram @githubsignals 介紹）；相近 A20 線條畫。
+- **網頁做法**：直接用它的 `lib/`（四個無依賴 TypeScript 模組：`ink.ts` 畫線、`gait.ts` 算步態、`motion.ts` 彈簧擺錘、`daynight.ts` 日夜配色），MIT 可以搬，保留授權聲明。墨色用 `currentColor`、紙用一個 class，日夜一次換色；元件是一張卡，頁面背景不跟著變。先做一個人給人看過，再做整條街。
+- **prompt**：`animated ink line illustration: one thin slightly wobbly pen line on warm paper, faceless figures recognised by hats and hair, limbs drawn as two open strokes, street buildings drawn flat as elevations with rich tile and lattice detail, one or two small flat colour accents`
+
 ## 平面與印刷
 
 ### S02 漫畫 Comic Art
@@ -65,6 +114,47 @@
 - **可借的出處**：A04 扁平 2D（Charley Harper、Kurzgesagt；每個物件三階色）。
 - **網頁做法**：純 SVG 色塊；每層一個 `translateX` 視差速度。
 - **prompt**：`flat vector illustration: smooth simplified shapes, balanced flat colors, simple one-step shadows, clean outlines, modern editorial style, minimal and presentation-ready`
+
+
+### S15 木刻版畫 Woodblock Print
+- **看得見**：刻刀留下的粗細不均黑線；四到六個平塗色版，色塊邊緣有點沒對準；紙紋與木紋透出來；天空用漸層刷色（一條色帶）；外圍有一圈邊框。
+- **動法**：像一版一版印上去：先黑線版、再一色一色疊；動作少、停格感；水與雲用重複的刻線圖案慢慢移。
+- **適合**：在地、節慶、文化題材、海報式動態。
+- **可借的出處**：浮世繪（葛飾北齋〈神奈川沖浪裏〉，1831 年前後）。
+- **網頁做法**：SVG 每個色版一層、各自小偏移；黑線用不規則寬度的路徑；整張疊一層紙紋 `mix-blend-mode: multiply`。
+- **prompt**：`woodblock print: carved black keylines of uneven width, four to six flat colour blocks slightly off-register, visible paper and wood grain, a graded colour band in the sky, a printed border around the frame`
+
+### S17 噴漆模板 Graffiti Stencil
+- **看得見**：磚牆或水泥牆底；人物是剪紙模板噴出來的單色剪影，邊緣有噴霧的顆粒與流下的漆痕；兩三色；牆上有手寫標記。
+- **動法**：一層模板一層模板「噴」上去（顆粒從邊緣往內填滿）；畫面硬切；偶爾整張晃一下像手持攝影。
+- **適合**：街頭、潮流、叛逆感的宣傳、音樂活動。
+- **可借的出處**：1980 年代巴黎的模板塗鴉（Blek le Rat）。
+- **網頁做法**：剪影用 SVG `mask`，邊緣用 `feTurbulence` 做噴霧顆粒；漆痕是幾條往下長的細路徑。
+- **prompt**：`graffiti stencil art on a brick wall: figures as single-colour spray-painted stencil silhouettes, grainy overspray at the edges, a few paint drips, two or three colours, a hand-written tag nearby`
+
+### S20 兒童蠟筆 Kids Crayon
+- **看得見**：白紙；蠟筆的粗蠟質筆觸，塗色超出邊線、留白沒塗滿；斜線塗法看得到方向；顏色鮮豔但不精準；比例天真（太陽有臉、房子歪）。
+- **動法**：一筆一筆塗出來；物件跳動、搖晃，像小孩拿著紙在演；可以有 8～12 fps 的抖動。
+- **適合**：親子、教育、溫馨品牌、童趣活動。
+- **可借的出處**：待查。
+- **網頁做法**：canvas 用很多條半透明短筆畫沿同一方向塗滿形狀，筆畫刻意超出邊界；紙紋疊在上面讓蠟筆「卡」在紙紋凹處。
+- **prompt**：`children's crayon drawing: waxy crayon strokes on white paper, colouring that goes outside the lines with gaps left white, visible diagonal hatching, bright naive colours, naive proportions`
+
+### S22 動畫水彩 Anime Watercolor
+- **看得見**：手繪動畫的水彩背景：天空大塊藍、積雨雲很立體；草地與樹用層層透明水彩疊出；光很柔、帶夏天的暖；物件有乾淨的描線；可飄花瓣或光點。
+- **動法**：慢；雲緩緩移、草被風吹出一波波浪；花瓣與光點飄；鏡頭小幅橫移。
+- **適合**：情緒、回憶、季節感、溫柔的品牌故事。
+- **可借的出處**：日本手繪動畫的背景美術（待查一件具體作品；prompt 不寫工作室或作者名）。
+- **網頁做法**：背景用預先畫好的分層圖做視差；草的波浪用 shader 或多條 `skewX` 動畫；花瓣是粒子。
+- **prompt**：`hand-painted anime background in watercolour: big blue summer sky with towering cumulus, layered translucent greens for grass and trees, soft warm light, clean line work, drifting petals and light motes`
+
+### S24 水墨 Ink Wash
+- **看得見**：宣紙米白；濃淡墨一筆畫出山與路，大片留白；遠山很淡；只有一個朱紅印章或一個紅色物件；筆觸有飛白。
+- **動法**：一筆從起點畫到終點、墨會暈開；動作少而慢；畫面安靜。
+- **適合**：東方、靜心、高級、節氣、茶與酒。
+- **可借的出處**：南宋馬遠（「馬一角」，主景放一角、其餘留白）。
+- **網頁做法**：SVG 粗細變化的筆觸路徑描出來；暈墨用 `feGaussianBlur` 的淡邊；紙紋一層；紅色只給一處。
+- **prompt**：`Chinese ink wash painting: varied black ink strokes on off-white rice paper, wide empty space, faint distant mountains, dry-brush streaks, a single vermilion seal or red object`
 
 ## 遊戲與玩具
 
@@ -93,6 +183,39 @@
 - **網頁做法**：three.js 方塊＋圓柱凸點，物件以 `InstancedMesh` 排列；進場用彈跳的 `scale`。
 - **prompt**：`brick-built toy diorama: every object assembled from studded plastic bricks, characters as blocky toy figures, glossy plastic highlights, bright saturated colors, polished toy-photography look (generic bricks, no brand marks)`
 
+
+### S12 搪膠公仔 3D Vinyl Toy
+- **看得見**：設計師玩具：大頭、短身、圓潤，像搪膠一體成型；表面半光澤、軟塑膠的柔亮高光；色彩飽和；場景也做成玩具尺寸（棕櫚樹、車都是圓角小物）。
+- **動法**：彈性、有重量的小跳；落地輕壓扁；攝影機像在桌上拍模型。
+- **適合**：品牌吉祥物、潮玩、親切的產品介紹。
+- **可借的出處**：待查（相近：A05 黏土 3D 的圓潤與擠壓、S10 解說 3D 的舞台）。
+- **網頁做法**：three.js 圓角幾何＋`MeshPhysicalMaterial`（`clearcoat` 低、`roughness` 0.4 左右）；柔和陰影；進場用彈跳縮放。
+- **prompt**：`vinyl designer-toy 3D: chunky big-headed figures with rounded one-piece forms, semi-gloss soft plastic highlights, saturated colours, the whole set built toy-sized, tabletop photography lighting`
+
+### S16 十字繡 Cross Stitch
+- **看得見**：米白十字繡布（看得到格子孔）；每一格是一個 X 形針腳，像素一樣排；色數少；線有絲光與立體；邊緣看得到繡框或沒剪的線頭。
+- **動法**：一格一格繡出來（X 的兩撇依序出現）；動畫是格子層級的替換，像 S04 像素但慢、軟。
+- **適合**：手作、溫暖、懷舊、居家品牌。
+- **可借的出處**：待查（相近：S04 像素的格子規則）。
+- **網頁做法**：先把場景算成低解析色格（同 S04），再把每格畫成兩條交叉的短線，加一點陰影做線的立體；底層畫布紋格子。
+- **prompt**：`cross-stitch embroidery: an off-white aida cloth grid, every pixel a small X stitch in glossy thread, limited palette, slight thread texture and shadow, visible hoop edge or loose thread ends`
+
+### S19 皮影 Shadow Puppet
+- **看得見**：暖橘到琥珀色的光幕；人物與景物是黑色剪影，關節處看得到鉚釘與支桿；可透出鏤空花紋；光源在中間，四周較暗。
+- **動法**：只能在幕面上平移、轉關節；四肢擺動像被桿子推；靠近光幕時邊緣清楚、離遠變大變模糊。
+- **適合**：說故事、傳說、文化題材、戲劇化開場。
+- **可借的出處**：台灣皮影戲；Lotte Reiniger〈阿基米德王子歷險記〉（1926，剪影動畫）。
+- **網頁做法**：SVG 黑色剪影分成幾段，用 `transform-origin` 設在關節轉動；背景 `radial-gradient` 暖光；模糊程度跟「離幕距離」連動。
+- **prompt**：`shadow puppet theatre: black cut-out silhouettes with visible joint rivets and control rods against a glowing warm amber screen, ornamental cut-out patterns, a bright centre falling off to dark edges`
+
+### S25 體素 Voxel Art
+- **看得見**：世界由同尺寸的小立方體堆成；每個面一個平塗色，三個面明暗不同；邊緣是直角階梯；像方塊沙盒遊戲的低解析 3D。
+- **動法**：物件一塊一塊長出來或掉下來堆好；攝影機繞；水是一層緩慢上下的藍色方塊。
+- **適合**：遊戲、建造、科普、「一步步搭起來」的流程。
+- **可借的出處**：待查（相近：S04 像素是 2D 格子、S03 積木玩具有凸點與塑膠光，本條是無凸點的啞光方塊）。
+- **網頁做法**：three.js `InstancedMesh` 一個方塊幾何畫全部；`flatShading`、`NearestFilter`；進場依高度錯開時間。
+- **prompt**：`voxel art: the whole world built from equal-sized small cubes, each face a flat colour with three-tone face shading, stair-stepped edges, low-resolution sandbox-game 3D, clean daylight`
+
 ## 3D 與電影
 
 ### S09 CGI 電影感 CGI Motion
@@ -111,7 +234,16 @@
 - **網頁做法**：three.js 圓角幾何（`RoundedBoxGeometry`）＋柔和陰影；緩動用 ease-in-out。
 - **prompt**：`soft explainer-style 3D: rounded forms, bright daylight, matte toy-like materials, simple shapes, friendly approachable look, clean modern staging, easy to animate`
 
-## 介面與字卡
+
+### S26 1930 年代橡皮管卡通 Rubber Hose Cartoon
+- **看得見**：黑白或褪色的棕灰；角色四肢像橡皮管、沒有關節，戴白手套；連房子、雲都有眼睛；粗黑線、白底；有底片顆粒、刮痕和閃爍。
+- **動法**：所有東西照拍子一起上下彈（連建築也跳）；擠壓與伸展很誇張；畫面輕微閃爍和晃動，像老放映機。
+- **適合**：復古、搞笑、音樂、節奏感強的內容。
+- **可借的出處**：1920–30 年代的美國卡通，例如迪士尼〈汽船威利號〉（1928）、弗萊舍兄弟的作品。只借畫法，不重畫任何既有角色。
+- **網頁做法**：SVG 粗線；所有物件共用一條節拍（`sin` 取絕對值）做上下彈；整張加顆粒、垂直刮痕與亮度閃爍的濾鏡層。
+- **prompt**：`1930s rubber-hose cartoon: black and white with thick ink lines, bendy limbs without joints, white gloves, buildings and clouds with cartoon eyes, film grain, scratches and gentle flicker, everything bouncing to the beat`
+
+## 介面、字元與看板
 
 ### S11 浮卡逐字解說 Floating Card Explainer
 - **看得見**：淺灰底，正中一圈很大的柔白光暈；白色圓角卡片帶大而淡的投影，浮在畫面中上；卡片上的分類標籤是白底小膠囊，說明句是黑底白字膠囊；畫面下方四分之一處只有一行字幕，關鍵字加粗；全片只有一個強調色（例如珊瑚橘），只留給行動呼籲那個字。直式 9:16。
@@ -120,6 +252,23 @@
 - **可借的出處**：Instagram @automance_ 的 Reel（2026-11-22 讀取，推薦 lemo-opuscar 的那支）。版式本身的經典待查。
 - **網頁做法**：整支片寫成 `render(t)` 純函數；逐字時間來自 whisper 的 word timestamps，每個詞的模糊（`filter: blur()`）、透明度、位移都由 t 算出；卡片只動 `transform` 與 `opacity`；背景是一層 `radial-gradient`。整句的每個詞一開始就排進版面（還沒念到的透明佔位），否則置中的字幕每多一個詞整行就跳一次（2026-11-22 實測）。範例：`tests/s11/index.html`，逐幀呼叫 `render(t)` 截圖再用 ffmpeg 合成。
 - **prompt**：`clean vertical explainer frame: light grey background with a large soft white radial glow, floating white rounded cards with big soft shadows, small pill labels, one line of word-by-word captions in the lower quarter with key words in bold, a single coral accent`
+
+### S18 LED 點陣看板 LED Matrix
+- **看得見**：黑底上一格一格的圓點燈，亮的點有光暈、沒亮的是暗灰點；色數少（紅、黃、綠或全彩低解析）；可有跑馬燈字。
+- **動法**：以「點」為單位換格，沒有補間；跑馬燈一格一格往左；整張偶爾掃一次亮度。
+- **適合**：活動倒數、交通與看板感、夜市、運動賽事。
+- **可借的出處**：待查（相近：S04 像素；本條的像素是會發光的圓點，中間有黑縫）。
+- **網頁做法**：場景先畫到低解析 canvas，再把每格畫成圓點，亮度＝原色亮度；光暈用 `shadowBlur` 或疊一層模糊。
+- **prompt**：`LED dot-matrix display: the scene rendered as a grid of round LED dots on black, lit dots glowing with bloom, unlit dots dark grey, limited bright palette, a scrolling marquee line`
+
+### S23 ASCII 字元 ASCII Art
+- **看得見**：黑底綠字（或白底黑字）的等寬字元畫；亮處用 `@#%`、暗處用 `.:-`；有提示符或標題 `> ASCII_ART`；可加 CRT 掃描線。
+- **動法**：字元逐格換（像終端機刷新）；物件移動是字元在格子裡跳；新東西由打字游標「打」出來。
+- **適合**：工程、開發者、駭客感、終端機主題。
+- **可借的出處**：待查（相近：配方 05 賽博監控的終端感、配方 08 動態文字）。
+- **網頁做法**：場景畫到隱藏的低解析 canvas，每格查一個字元，輸出到 `<pre>`；等寬字型。字元要照「物件」給、物件邊界一律描成實心字元（`#`），不要只照原色亮度換：天空、房子、草地的亮度多半都在中間調，換出來整張是同一種符號、主角看不見（2026-11-22 實測）。行數乘行高要放得進框，不然下半部被裁掉。範例：`tests/s-batch2/index.html`（S16、S18、S19、S23 共用一份場景格子）。
+- **prompt**：`ASCII art rendering: the scene drawn entirely in monospaced characters, dense symbols like @#% for bright areas and .:- for dark, green on black terminal, a prompt-style title line, faint CRT scanlines`
+
 
 ---
 
@@ -138,3 +287,19 @@
 | S09 | CGI 電影感 | 漂移、光掃 | 造型沒有因為材質變複雜 |
 | S10 | 解說 3D | 柔和、一次一個 | 光線是白天、材質是啞光 |
 | S11 | 浮卡逐字解說 | 跟旁白逐詞走 | 字幕不蓋卡片；強調色只出現一次 |
+| S12 | 搪膠公仔 3D | 彈、有重量 | 圓角一體成型，不是黏土的手捏痕 |
+| S13 | 鉛筆翻頁本 | 12 fps 沸騰 | 靜止的線也要每格重描 |
+| S14 | 線框 3D | 慢繞、掃描 | 遠的線比較暗，主角仍認得出 |
+| S15 | 木刻版畫 | 一版一版印 | 色版有一點沒對準 |
+| S16 | 十字繡 | 一格一格繡 | 每格是 X，不是方塊 |
+| S17 | 噴漆模板 | 噴上去、硬切 | 邊緣有噴霧顆粒與流漆 |
+| S18 | LED 點陣看板 | 點對點換格 | 點與點之間有黑縫 |
+| S19 | 皮影 | 平移、轉關節 | 只能在幕面上動，看得到支桿 |
+| S20 | 兒童蠟筆 | 塗出來、搖晃 | 塗色超出邊線、留白 |
+| S21 | 火柴人塗鴉 | 誇張、好笑 | 只有一個顏色 |
+| S22 | 動畫水彩 | 慢、風吹 | 透明水彩一層層疊，不是平塗 |
+| S23 | ASCII 字元 | 終端刷新 | 等寬字型，主角輪廓讀得出 |
+| S24 | 水墨 | 一筆、暈開 | 大片留白，紅色只一處 |
+| S25 | 體素 | 一塊塊堆 | 三個面明暗不同 |
+| S26 | 1930 橡皮管卡通 | 全體跟拍子彈 | 不出現任何既有卡通角色 |
+| S27 | 墨線生活插畫 | 算出來的步態 | 腳不滑、四肢是開口雙線 |
