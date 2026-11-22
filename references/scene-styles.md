@@ -1,7 +1,8 @@
-# 場景畫風庫：同一個場景的 10 種畫風
+# 場景畫風庫：同一個場景的 11 種畫風
 
 > 2026-11-22 建。來源：Dex 提供的〈10 Claude Animation Styles〉教學文件（同一張「紅色敞篷車開過城市街道」的圖改成十種畫風，再做成動畫）。本檔是改寫整理，描述、prompt 與網頁做法用我們自己的話。原文沒有給每種畫風的歷史出處；下面「可借的出處」只寫本 skill 已查證過的條目（`aesthetics.md` 的 A 編號），寫「待查」的照核心原則 6，開工前先查一件代表作。
-> 編號寫成 `S01`–`S10`，避免和配方 01–11、美學 A01–A20 撞號。
+> S11 來源：Instagram @automance_ 的 Reel（2026-11-22）。
+> 編號寫成 `S01`–`S11`，避免和配方 01–11、美學 A01–A20 撞號。
 
 ## 這份跟另外兩份的差別
 
@@ -110,6 +111,16 @@
 - **網頁做法**：three.js 圓角幾何（`RoundedBoxGeometry`）＋柔和陰影；緩動用 ease-in-out。
 - **prompt**：`soft explainer-style 3D: rounded forms, bright daylight, matte toy-like materials, simple shapes, friendly approachable look, clean modern staging, easy to animate`
 
+## 介面與字卡
+
+### S11 浮卡逐字解說 Floating Card Explainer
+- **看得見**：淺灰底，正中一圈很大的柔白光暈；白色圓角卡片帶大而淡的投影，浮在畫面中上；卡片上的分類標籤是白底小膠囊，說明句是黑底白字膠囊；畫面下方四分之一處只有一行字幕，關鍵字加粗；全片只有一個強調色（例如珊瑚橘），只留給行動呼籲那個字。直式 9:16。
+- **動法**：旁白決定所有節拍。字幕一個詞一個詞進：從模糊、淺灰、略低的位置，約 0.15 秒變成清楚、深色、到位；一句 3～5 個詞，下一句開始時整句換掉。卡片彈出（縮放 0.92→1、淡入、一點點回彈），多張卡錯開 60～80ms；數字卡計數上升；清單卡逐項打勾；輸入框卡逐字打出提示句；開場與結尾用扇形疊起的卡片收束。
+- **適合**：工具教學、功能介紹、Reels／Shorts 解說、課程宣傳。
+- **可借的出處**：Instagram @automance_ 的 Reel（2026-11-22 讀取，推薦 lemo-opuscar 的那支）。版式本身的經典待查。
+- **網頁做法**：整支片寫成 `render(t)` 純函數；逐字時間來自 whisper 的 word timestamps，每個詞的模糊（`filter: blur()`）、透明度、位移都由 t 算出；卡片只動 `transform` 與 `opacity`；背景是一層 `radial-gradient`。整句的每個詞一開始就排進版面（還沒念到的透明佔位），否則置中的字幕每多一個詞整行就跳一次（2026-11-22 實測）。範例：`tests/s11/index.html`，逐幀呼叫 `render(t)` 截圖再用 ffmpeg 合成。
+- **prompt**：`clean vertical explainer frame: light grey background with a large soft white radial glow, floating white rounded cards with big soft shadows, small pill labels, one line of word-by-word captions in the lower quarter with key words in bold, a single coral accent`
+
 ---
 
 ## 一頁對照（挑畫風用）
@@ -126,3 +137,4 @@
 | S08 | 極簡線條 | 少、留白 | 同時只畫一條線 |
 | S09 | CGI 電影感 | 漂移、光掃 | 造型沒有因為材質變複雜 |
 | S10 | 解說 3D | 柔和、一次一個 | 光線是白天、材質是啞光 |
+| S11 | 浮卡逐字解說 | 跟旁白逐詞走 | 字幕不蓋卡片；強調色只出現一次 |
