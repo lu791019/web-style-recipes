@@ -1,15 +1,16 @@
-# 場景畫風庫：同一個場景的 32 種畫風
+# 場景畫風庫：同一個場景的 33 種畫風
 
 > 2026-11-22 建。來源：Dex 提供的〈10 Claude Animation Styles〉教學文件（同一張「紅色敞篷車開過城市街道」的圖改成十種畫風，再做成動畫）。本檔是改寫整理，描述、prompt 與網頁做法用我們自己的話。原文沒有給每種畫風的歷史出處；下面「可借的出處」只寫本 skill 已查證過的條目（`aesthetics.md` 的 A 編號），寫「待查」的照核心原則 6，開工前先查一件代表作。
 > S11 來源：Instagram @automance_ 的 Reel（2026-11-22）。
 > S12–S26 來源：Instagram @vec3.motion（同一場追逐戲換十種畫風）與 @anylancer（一顆彈珠連鎖反應穿過十個世界）的 Reel（2026-11-22 讀取）。兩支各十種，與既有條目重疊的不另開編號，見下方「別名對照」；示範場景用自己的，不沿用原片的遊戲角色或第三方產品。
 > S27 來源：Instagram @githubsignals 介紹的開源專案 JDhruv14/line-art-animation（MIT，2026-11-22 讀取）。
+> S33 來源：Instagram @matt_penny_applied_ai 的 Reel（同一座火山爆發換十種畫風，2026-11-22 讀取）；其餘九種（Ink-Wash、Pixel-Art、Isometric、Three.js-3D、Blueprint、Paper-Cutout、Claymation、Neon-Synth、Watercolor）都已在庫內，見別名對照。
 > S28–S32 來源：Higgsfield 的 Notion 教學〈10 Animation Styles in Claude — Genjutsu and 3D Jutsu〉（2026-11-22 讀取）裡的畫風名單；描述與 prompt 是我們自己寫的。
-> 編號寫成 `S01`–`S32`，避免和配方 01–11、美學 A01–A20 撞號。
+> 編號寫成 `S01`–`S33`，避免和配方 01–11、美學 A01–A20 撞號。
 
 ## 這份跟另外兩份的差別
 
-| | 配方 `styles/01-11` | 美學 `aesthetics.md` A01–A20 | 本檔 S01–S32 |
+| | 配方 `styles/01-11` | 美學 `aesthetics.md` A01–A20 | 本檔 S01–S33 |
 |---|---|---|---|
 | 是什麼 | 能玩的互動首頁做法 | 有出處的視覺語言 | 換到同一個場景上的「畫風」，每種都附動法 |
 | 主要產出 | 單一 HTML | 配方的皮、brief 的參考 | 靜態畫面的 prompt＋動畫方向，組成一套風格包 |
@@ -51,6 +52,9 @@
 | Comic 3D | S02 漫畫 | 3D 模型加粗外框與網點 |
 | Nighttime Anime Pixel Art | S04 像素 | 夜景、霓虹與月光的像素版 |
 | Gouache、Painterly 3D 這類畫筆質感的 3D | 暫無對應，待查 | 要用時先查一件代表作再寫成新條目 |
+| Mosaic、磁磚拼貼 | S33 馬賽克磁磚 | |
+| Neon-Synth | A08 合成波 | |
+| Three.js-3D | S09 CGI 電影感、S10 解說 3D | 「用 three.js 做」是做法不是畫風，照要的質感挑 |
 
 ---
 
@@ -275,6 +279,14 @@
 - **網頁做法**：three.js 圓胖幾何＋毛氈材質（高 `roughness`、`sheen`、雜訊法線）；縫線是沿邊緣的短虛線；時間取整到 1/12 秒並加每格微抖。
 - **prompt**：`felt puppet stop-motion: characters and sets cut and stitched from felt with fuzzy surface texture, visible edge stitching, button eyes, chubby proportions, slight handmade asymmetry, frame-by-frame jitter`
 
+### S33 馬賽克磁磚 Mosaic
+- **看得見**：整個畫面由一顆顆小磁磚拼成（方形、圓形或六角形），磁磚之間有淺色水泥灰縫（和 S18 LED 點陣的黑縫分開，否則兩者看起來一樣，2026-11-22 實測）；每顆一個平塗色，顏色偏飽和；同一區塊裡相鄰磁磚有一點色差，看得出手工貼；可以加一點釉面反光。
+- **動法**：以磁磚為單位換色，沒有補間；動態（岩漿、火花、水波）是一顆顆磁磚依序亮起或換色；爆發時磁磚一圈圈往外點亮。
+- **適合**：節慶、在地文化、公共藝術感、需要「拼起來」意象的主題。
+- **可借的出處**：待查（相近：S04 像素是無縫的方格，S16 十字繡是 X 針腳；本條的格子之間一定有灰縫）。
+- **網頁做法**：場景先算成低解析色格（同 S04），每格畫成縮小一點的磁磚（留出灰縫），顏色加 ±5% 隨機色差（用固定種子）；六角形就把奇數列錯開半格。範例：`tests/s-batch2/index.html`。
+- **prompt**：`mosaic tile artwork: the whole scene assembled from small square or hexagonal tiles with light cement grout lines between them, each tile a flat saturated colour with slight hand-laid variation, faint glazed highlights`
+
 ## 3D 與電影
 
 ### S09 CGI 電影感 CGI Motion
@@ -367,3 +379,4 @@
 | S30 | 賽璐珞動畫 | 一拍二 | 陰影只有一階、邊是硬的 |
 | S31 | 毛線編織 | 停格、針目跟著走 | 看得到 V 字針目 |
 | S32 | 不織布偶停格 | 12 fps 微抖 | 表情換布片，不變形 |
+| S33 | 馬賽克磁磚 | 一顆顆換色 | 灰縫是淺色水泥，不是黑縫 |

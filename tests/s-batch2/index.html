@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>場景畫風實測 S16 S18 S19 S23 S28 S29</title>
+<title>場景畫風實測 S16 S18 S19 S23 S28 S29 S33</title>
 <style>
   :root { --bg:#141414; --fg:#eee; }
   * { box-sizing:border-box; margin:0; }
@@ -23,6 +23,7 @@
   <figure><canvas id="puppet" width="480" height="600"></canvas><figcaption>S19 皮影</figcaption></figure>
   <figure><canvas id="holo" width="480" height="600"></canvas><figcaption>S28 全息投影</figcaption></figure>
   <figure><canvas id="blue" width="480" height="600"></canvas><figcaption>S29 藍圖</figcaption></figure>
+  <figure><canvas id="mosaic" width="480" height="600"></canvas><figcaption>S33 馬賽克磁磚</figcaption></figure>
 </div>
 <script>
 // 一份場景幾何（低解析色格），四種畫風各自換皮。t 秒 → 同一張畫面。
@@ -149,8 +150,21 @@ function blueprint(g) {
   c.fillText('A-01  ELEV.', 330, 580);
 }
 
+// S33：每格一顆六角磁磚，奇數列錯半格，灰縫是底色；色差用固定種子，每格每次都一樣。
+function mosaic(g) {
+  const c = document.getElementById('mosaic').getContext('2d'), s = 10;
+  c.fillStyle = '#b9b0a2'; c.fillRect(0, 0, 480, 600); // 淺色水泥縫：和 S18 LED 的黑縫分開
+  for (let i = 0; i < g.length; i++) {
+    const x = i % W, y = (i / W) | 0, j = 1 + (((Math.sin(i * 12.9898) * 43758.5453) % 1) * 0.12 - 0.06);
+    const [r, gg, b] = g[i].map(v => Math.min(255, v * j | 0));
+    const cx = x * s + s / 2 + (y % 2 ? s / 2 : 0), cy = y * s + s / 2;
+    c.fillStyle = `rgb(${r},${gg},${b})`;
+    c.beginPath(); for (let k = 0; k < 6; k++) { const a = Math.PI / 3 * k + Math.PI / 6; c.lineTo(cx + Math.cos(a) * 4.6, cy + Math.sin(a) * 4.6); } c.fill();
+  }
+}
+
 window.DUR = DUR;
-window.render = t => { const g = sceneGrid(t); ascii(g); led(g); stitch(g); puppet(t); holo(g, t); blueprint(g); };
+window.render = t => { const g = sceneGrid(t); ascii(g); led(g); stitch(g); puppet(t); holo(g, t); blueprint(g); mosaic(g); };
 window.READY = true;
 const m = location.hash.match(/t=([\d.]+)/);
 if (m) render(+m[1]);
