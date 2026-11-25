@@ -5,6 +5,7 @@
 > S12–S26 來源：Instagram @vec3.motion（同一場追逐戲換十種畫風）與 @anylancer（一顆彈珠連鎖反應穿過十個世界）的 Reel（2026-11-22 讀取）。兩支各十種，與既有條目重疊的不另開編號，見下方「別名對照」；示範場景用自己的，不沿用原片的遊戲角色或第三方產品。
 > S27 來源：Instagram @githubsignals 介紹的開源專案 JDhruv14/line-art-animation（MIT，2026-11-22 讀取）。
 > S33 來源：Instagram @matt_penny_applied_ai 的 Reel（同一座火山爆發換十種畫風，2026-11-22 讀取）；其餘九種（Ink-Wash、Pixel-Art、Isometric、Three.js-3D、Blueprint、Paper-Cutout、Claymation、Neon-Synth、Watercolor）都已在庫內，見別名對照。
+> 2026-11-25 再讀四支 Reel：@tonistelk（雨中撐傘十種）、@vec3.motion（十種 Genjutsu）、@matt_penny_applied_ai（八種）、@science_in_8bit（像素畫加運鏡）。畫風都對得到既有條目，只補別名；@science_in_8bit 講的是鏡頭語言不是畫風，收進 `sprite-stack` 的 `references/optimization-directions.md` 方向四。
 > S28–S32 來源：Higgsfield 的 Notion 教學〈10 Animation Styles in Claude — Genjutsu and 3D Jutsu〉（2026-11-22 讀取）裡的畫風名單；描述與 prompt 是我們自己寫的。
 > 編號寫成 `S01`–`S33`，避免和配方 01–11、美學 A01–A20 撞號。
 
@@ -28,13 +29,14 @@
 
 | 常見叫法 | 用哪一條 | 補充 |
 |---|---|---|
-| Claymation、黏土動畫 | A05 黏土 3D | 停格感：12 fps、指紋與壓痕 |
-| Paper Cut-out、剪紙、紙雕 | A10 紙張拼貼 | 分層剪紙要加每層的投影，整頁像立體書一層層翻起 |
+| Claymation、Claymotion、Soft clay 3D、黏土動畫 | A05 黏土 3D | 停格感：12 fps、指紋與壓痕 |
+| Paper Cut-out、Paper Cutout、Paper-Cut、Paper collage、Paper Diorama、3D Papercraft、剪紙、紙雕 | A10 紙張拼貼 | 分層剪紙要加每層的投影，整頁像立體書一層層翻起 |
 | Bauhaus Shapes | A14 包浩斯 | 人物也拆成圓、方、三角 |
 | 太空科普扁平（常被叫成 Kurzgesagt 風） | S07 扁平向量 | 深藍星空、行星帶光環與柔光；prompt 不寫工作室名 |
 | 3D Movie Style、皮克斯感 | S09 CGI 電影感＋S10 解說 3D | 白天、圓潤、材質精緻；prompt 不寫工作室名 |
 | Wireframe | S14 線框 3D | 2D 發光輪廓是 S01 |
-| Voxel、方塊世界 | S25 體素 | 有凸點的是 S03 |
+| Voxel、方塊世界 | S25 體素 | 有凸點的是 S03；要用 2D 畫布做出可旋轉的體素物件，交 `sprite-stack` skill |
+| Sprite stacking、切片堆疊、像素 3D | S04 像素＋S25 體素的外觀，做法交 `sprite-stack` skill | 俯視、暖色少色、單一深棕輪廓 |
 | LEGO 風 | S03 積木玩具 | 商標注意見 S03 |
 | 像素特效、遊戲特效、受擊與技能特效 | S04 像素＋`pixel-fx` skill | 特效與動作時序交 `pixel-fx` |
 | Hologram | S28 全息投影 | |
@@ -51,10 +53,37 @@
 | Chunky Textured Low-Poly、Retro Game 3D | A19 低多邊形、S06 早期 3D 主機風 | |
 | Comic 3D | S02 漫畫 | 3D 模型加粗外框與網點 |
 | Nighttime Anime Pixel Art | S04 像素 | 夜景、霓虹與月光的像素版 |
-| Gouache、Painterly 3D 這類畫筆質感的 3D | 暫無對應，待查 | 要用時先查一件代表作再寫成新條目 |
-| Mosaic、磁磚拼貼 | S33 馬賽克磁磚 | |
+| Gouache、Painterly 3D 這類畫筆質感的 3D（Warm Painterly 3D Animation、Painterly Cinematic 3D、Painterly Sculpted Animation、Expressive Gouache Fashion、Textured Gouache Character Illustration） | 暫無對應，待查 | 要用時先查一件代表作再寫成新條目；看過一格 Painterly Cinematic 3D（@vec3.motion 11/13 Reel 第 6 段）：暖色夕陽森林、筆觸貼在 3D 體積上，只看過縮圖，還不夠寫成條目 |
+| Grotesque Street CGI、Sculptural 3D Fashion、Mannequin、Fluffy Toy、Fairy Tale & Myth、Mixed Media | 暫無對應，待查 | 同上；Fluffy Toy 最接近 S32 不織布偶 |
+| Expressive 2D Animation、Hand Drawn、2D Illustrator、Pastel Flat 2D、Poster Vector、Flat cartoon、Isometric Flat Vector | S07 扁平向量（等距的加 A18） | 手繪感重的改用 S27 墨線生活插畫 |
+| Neon Graphic Cinematic 3D | A08 合成波＋S09 CGI 電影感 | |
+| Stickman Cartoon、Whiteboard Doodle | S21 火柴人塗鴉 | 白板版：白底、麥克筆線、一筆一筆畫出 |
+| Editorial Motion Graphics | A01 瑞士＋`sui-motion-graphic-reel` | 是做法多於畫風 |
+| Colorful 3D、Studio 3D、3D Mix | S10 解說 3D | |
+| Watercolor Chronicle | S22 動畫水彩 | |
+| Vintage comic print、Halftone screen-print | S02 漫畫、A09 Riso | 網點與套色偏移 |
+| White line art on black | S01 發光線稿、S08 極簡線條 | |
+| Ink silhouette with a red sun | S24 水墨、S19 皮影 | 黑剪影＋一顆紅日 |
+| 16-bit pixel art、8-bit sprite、Pixel Art | S04 像素 | 8 位元：色數更少、動作只有幾個姿勢循環 |
+| Low-poly game、Low Poly | A19 低多邊形 | |
+| Mosaic、Glass Mosaic、磁磚拼貼 | S33 馬賽克磁磚 | |
 | Neon-Synth | A08 合成波 | |
 | Three.js-3D | S09 CGI 電影感、S10 解說 3D | 「用 three.js 做」是做法不是畫風，照要的質感挑 |
+| 8-Bit Quest | S04 像素 | 做成遊戲畫面：上緣分數與關卡字、下緣一排道具欄，主角像可操作的角色 |
+| Pixel Explainer | S04 像素＋S11 浮卡逐字解說 | 像素場景角落放一張小標題卡，旁白講到哪、場景演到哪 |
+| Pixel Lightning、像素閃電 | S04 像素＋`pixel-fx` skill | 閃電一兩格全亮再熄、落點炸出火花粒子；時序交 `pixel-fx` |
+| Chalk Doodle | S05 黑板粉筆 | |
+| Golden Neon | A08 合成波 | 雨夜，霓虹換成金黃與琥珀色，不用粉紫 |
+| Retro Console | S06 早期 3D 主機風 | |
+| Pop Comic | S02 漫畫 | 分格加對話框 |
+| Flat Poster | S07 扁平向量 | |
+| Line Diagram | S08 極簡線條、S29 藍圖 | 黑底細白線，旁邊加尺寸刻度與標註 |
+| Cinematic 3D | S09 CGI 電影感 | |
+| Toy Bricks | S03 積木玩具 | 商標注意見 S03 |
+| Soft 3D | S10 解說 3D、S12 搪膠公仔 3D | |
+| Stat Reveal | A01 瑞士＋`sui-motion-graphic-reel` | 深底、大數字逐位跳出，旁邊放一個會發光的主體（例如行星）；是做法多於畫風 |
+| Marble Run | S10 解說 3D 的外觀＋物理模擬 | 奶油色底、柔軟投影，彈珠沿漏斗與軌道滾下 |
+| Neon City | A08 合成波＋S09 CGI 電影感 | 雨夜街道，鏡頭沿路往前推，招牌倒映在濕地面 |
 
 ---
 
