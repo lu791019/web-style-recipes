@@ -1,7 +1,7 @@
 ---
 name: web-style-recipes
-description: 實驗型互動首頁的風格配方庫（11 種）＋ 20 種有出處的美學風格庫（瑞士、包浩斯、孟菲斯、Riso、普普、合成波、蒸氣波、Y2K 鉻、黏土、毛玻璃、新粗獷、像素、等距、低多邊形、線條畫等）＋ 33 種場景畫風（發光線稿、漫畫、積木玩具、像素、黑板粉筆、PS2 早期 3D、扁平向量、極簡線條、CGI 電影感、解說 3D、浮卡逐字解說、搪膠公仔、鉛筆翻頁本、線框 3D、木刻版畫、十字繡、噴漆模板、LED 點陣、皮影、兒童蠟筆、火柴人、動畫水彩、ASCII、水墨、體素、1930 橡皮管卡通、墨線生活插畫、全息投影、藍圖、賽璐珞、毛線編織、不織布偶、馬賽克磁磚，各附動法）。使用時機：要做實驗型或互動式首頁、作品集或活動頁想要有記憶點、不想要罐頭模板感時；提到任一風格——復古自拍亭／拍貼機、熱像／熱感應、音檔可視化／聲紋／頻譜、白板便利貼、監視器／CCTV／監控畫面、萬花筒、郵票、動態文字／文字粒子、像素房間／像素風遊戲首頁、重力感應／物理引力、Hairline 等距線稿互動圖；或點名任一經典美學風格或場景畫風；或要先產出給 Claude Design 的視覺 brief 時。主動更新時機：新增風格時加 references/styles/NN-*.md 並更新索引表；實測撞到新陷阱時補進該風格檔或 references/pitfalls.md。
-argument-hint: [配方名或編號 01–11｜美學風格名或 A01–A20｜場景畫風或 S01–S33｜美學｜畫風｜探索｜只要 brief｜新增風格]
+description: 實驗型互動首頁的風格配方庫（11 種）＋ 45 種有出處的美學風格庫（瑞士、包浩斯、孟菲斯、Riso、普普、合成波、蒸氣波、Y2K 鉻、黏土、毛玻璃、新粗獷、像素、等距、低多邊形、線條畫、Frutiger Aero、復古網頁、Hyperpop、影印、龐克誌、感熱紙收據、哥德體、茹伊印花布、酸性設計、資料崩壞、閾限空間、美柔汀、Pulp 科幻、奇幻哥德、天使核、賽博符印等）＋ 33 種場景畫風（發光線稿、漫畫、積木玩具、像素、黑板粉筆、PS2 早期 3D、扁平向量、極簡線條、CGI 電影感、解說 3D、浮卡逐字解說、搪膠公仔、鉛筆翻頁本、線框 3D、木刻版畫、十字繡、噴漆模板、LED 點陣、皮影、兒童蠟筆、火柴人、動畫水彩、ASCII、水墨、體素、1930 橡皮管卡通、墨線生活插畫、全息投影、藍圖、賽璐珞、毛線編織、不織布偶、馬賽克磁磚，各附動法）。使用時機：要做實驗型或互動式首頁、作品集或活動頁想要有記憶點、不想要罐頭模板感時；提到任一風格——復古自拍亭／拍貼機、熱像／熱感應、音檔可視化／聲紋／頻譜、白板便利貼、監視器／CCTV／監控畫面、萬花筒、郵票、動態文字／文字粒子、像素房間／像素風遊戲首頁、重力感應／物理引力、Hairline 等距線稿互動圖；或點名任一經典美學風格或場景畫風；或要先產出給 Claude Design 的視覺 brief 時。主動更新時機：新增風格時加 references/styles/NN-*.md 並更新索引表；實測撞到新陷阱時補進該風格檔或 references/pitfalls.md。
+argument-hint: [配方名或編號 01–11｜美學風格名或 A01–A45｜場景畫風或 S01–S33｜美學｜畫風｜探索｜只要 brief｜新增風格]
 ---
 
 # Web Style Recipes：實驗型互動首頁風格配方
@@ -26,7 +26,7 @@ argument-hint: [配方名或編號 01–11｜美學風格名或 A01–A20｜場�
 | 自動載入 | 自然語言提到實驗型首頁或任一風格 | 從索引表比對風格 → 讀該風格檔 → 走「開工流程」。比對不到或有兩個以上候選時，列 2–3 個最接近的讓使用者選 |
 | 一鍵選擇 | `/web-style-recipes`（無參數） | 用 AskUserQuestion 出選單（一題最多 4 個選項，所以分兩步）：**第 1 題選分類**（相機類／Canvas 動態場／文字與物件隱喻／敘事場景）→ **第 2 題選該分類下的風格**（選項標籤＝名稱，說明＝一句話＋適合用途）。選項一律從下方索引表產生，不寫死 |
 | 直接指定 | `/web-style-recipes 熱感應` 或 `/web-style-recipes 02` | 參數比對索引表的編號、名稱或別名，跳過選單直接開工。純數字＝配方；`A` 開頭（`A14`）或美學風格名（`包浩斯`、`Riso`、`合成波`）＝走下一列「美學風格」 |
-| 美學風格 | `/web-style-recipes 美學`（列清單）、`/web-style-recipes 包浩斯`、`/web-style-recipes A09`，或自然語言「做成 Riso 風」 | 讀 `references/aesthetics.md`。只給「美學」時，把 20 種照四組列成表（編號 A01–A20＝檔內 01–20、名稱、一句看得見的特徵）讓使用者回編號，不用 AskUserQuestion（選項超過 4 個）。選定後問一次要做什麼：**整頁／單一區塊／海報或卡片／只要 brief／疊在某個配方上**；然後照核心原則 6 先說出處，再做。疊配方時，互動與流程照配方檔，視覺特徵與規則照美學那一條 |
+| 美學風格 | `/web-style-recipes 美學`（列清單）、`/web-style-recipes 包浩斯`、`/web-style-recipes A09`，或自然語言「做成 Riso 風」 | 讀 `references/aesthetics.md`。只給「美學」時，把 45 種照檔內分組列成表（編號 A01–A45＝檔內 01–45、名稱、一句看得見的特徵）讓使用者回編號，不用 AskUserQuestion（選項超過 4 個）。選定後問一次要做什麼：**整頁／單一區塊／海報或卡片／只要 brief／疊在某個配方上**；然後照核心原則 6 先說出處，再做。疊配方時，互動與流程照配方檔，視覺特徵與規則照美學那一條 |
 | 場景畫風 | `/web-style-recipes 畫風`（列清單）、`/web-style-recipes S05`、`/web-style-recipes 黑板粉筆`，或「做成發光線稿」 | 讀 `references/scene-styles.md`。用法同「美學風格」：選定後問要做整頁、區塊、卡片還是只要 brief；有 A 編號對應的，出處照 `aesthetics.md` 那條講。要把**同一個畫面做成多種畫風、或做成動畫風格包**時，交給 `style-pack` skill |
 | 探索模式 | 「發散」「多給幾個方向」「比稿」「先探索」「還不知道要什麼感覺」，或 `/web-style-recipes 探索` | **還沒定方向**時用。讀 `references/explore.md`：靈感盤點 → 3～4 個方向並排（一頁比較 artifact，Dex 挑）→ 同方向 5 個變體（每個只改一個維度）→ 才進開工流程。並行上限 4；決策寫進該案的 `design-decisions.md`。專案已有定版品牌時只在品牌內變化，主色、字型、logo 不動 |
 
@@ -76,7 +76,7 @@ argument-hint: [配方名或編號 01–11｜美學風格名或 A01–A20｜場�
 | 10 | 重力感應（物理引力） | Canvas 動態場 | 游標是引力源，物件漂浮、墜落、碰撞 | 實驗室、數據品牌、倒數頁 | `references/styles/10-gravity.md` |
 | 11 | 等距線稿互動圖（Hairline） | 單一物件隱喻 | 一張等距細線物件，游標靠近時用貼合意義的手勢回應 | 技術服務 hero、功能說明圖、空狀態、logo 變動態 | `references/styles/11-hairline.md` |
 
-**美學風格庫**（`references/aesthetics.md`）：20 種有出處的視覺語言，分平面印刷、動態電影、3D 材質、介面遊戲四組。它不是配方，是「皮」：配方決定能玩什麼，風格庫決定長什麼樣、引用誰。可以疊用（配方 09 ＋ 像素風的陰影規則），也是探索模式挑方向的來源。使用者點名「做成包浩斯／Riso／合成波」時直接讀它。
+**美學風格庫**（`references/aesthetics.md`）：45 種有出處的視覺語言：A01–A20 分平面印刷、動態電影、3D 材質、介面遊戲四組；A21–A45 是擴充，分介面網路、印刷紙品、紋樣、特效、攝影圖像、其他六組。它不是配方，是「皮」：配方決定能玩什麼，風格庫決定長什麼樣、引用誰。可以疊用（配方 09 ＋ 像素風的陰影規則），也是探索模式挑方向的來源。使用者點名「做成包浩斯／Riso／合成波」時直接讀它。
 
 **場景畫風庫**（`references/scene-styles.md`）：33 種換到同一個場景上的畫風（S01–S33），每種有「看得見」「動法」「網頁做法」與一句給生成工具的 prompt。和美學庫重疊的直接指回 A 編號；Claymation、剪紙、Bauhaus 這類別名查檔內「別名對照」。像素遊戲特效（受擊、技能、拾取）交 `pixel-fx` skill。`style-pack` skill 做風格包時從這裡、`aesthetics.md` 與配方的視覺特徵挑畫風。
 
@@ -116,4 +116,4 @@ argument-hint: [配方名或編號 01–11｜美學風格名或 A01–A20｜場�
 ## 出處
 
 10 種風格的靈感來源：AI郵報〈10 種 Vibe Coding 網站設計靈感〉，Joanna Chang，2026-10-14，https://www.aiposthub.com/vibe-coding-website-ideas/ 。
-場景畫風庫來源：Dex 提供的〈10 Claude Animation Styles〉教學文件（2026-11）；S11–S27 另見 `references/scene-styles.md` 檔頭（Instagram Reel 與 MIT 開源專案）。配方 11 來源：Lucas Markes〈hairline〉，https://hairline.lucasmarkes.com/figures 。美學風格庫來源：styles-gift「20 種風格、20 個出處」，https://styles-gift.vercel.app/ （2026-10）。本 skill 的特徵清單、流程、陷阱與 prompt 均為改寫整理與自行撰寫，非原文轉載。
+場景畫風庫來源：Dex 提供的〈10 Claude Animation Styles〉教學文件（2026-11）；S11–S27 另見 `references/scene-styles.md` 檔頭（Instagram Reel 與 MIT 開源專案）。配方 11 來源：Lucas Markes〈hairline〉，https://hairline.lucasmarkes.com/figures 。美學風格庫來源：styles-gift「20 種風格、20 個出處」，https://styles-gift.vercel.app/ （2026-10）；A21–A45 的挑選範圍參考 tenten.co〈60 種 AI 視覺風格〉，https://tenten.co/learning/60-ai-visual-stylebook/ （2026-12）。本 skill 的特徵清單、流程、陷阱與 prompt 均為改寫整理與自行撰寫，非原文轉載。

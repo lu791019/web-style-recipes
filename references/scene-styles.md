@@ -7,11 +7,11 @@
 > S33 來源：Instagram @matt_penny_applied_ai 的 Reel（同一座火山爆發換十種畫風，2026-11-22 讀取）；其餘九種（Ink-Wash、Pixel-Art、Isometric、Three.js-3D、Blueprint、Paper-Cutout、Claymation、Neon-Synth、Watercolor）都已在庫內，見別名對照。
 > 2026-11-25 再讀四支 Reel：@tonistelk（雨中撐傘十種）、@vec3.motion（十種 Genjutsu）、@matt_penny_applied_ai（八種）、@science_in_8bit（像素畫加運鏡）。畫風都對得到既有條目，只補別名；@science_in_8bit 講的是鏡頭語言不是畫風，收進 `sprite-stack` 的 `references/optimization-directions.md` 方向四。
 > S28–S32 來源：Higgsfield 的 Notion 教學〈10 Animation Styles in Claude — Genjutsu and 3D Jutsu〉（2026-11-22 讀取）裡的畫風名單；描述與 prompt 是我們自己寫的。
-> 編號寫成 `S01`–`S33`，避免和配方 01–11、美學 A01–A20 撞號。
+> 編號寫成 `S01`–`S33`，避免和配方 01–11、美學 A01–A45 撞號。
 
 ## 這份跟另外兩份的差別
 
-| | 配方 `styles/01-11` | 美學 `aesthetics.md` A01–A20 | 本檔 S01–S33 |
+| | 配方 `styles/01-11` | 美學 `aesthetics.md` A01–A45 | 本檔 S01–S33 |
 |---|---|---|---|
 | 是什麼 | 能玩的互動首頁做法 | 有出處的視覺語言 | 換到同一個場景上的「畫風」，每種都附動法 |
 | 主要產出 | 單一 HTML | 配方的皮、brief 的參考 | 靜態畫面的 prompt＋動畫方向，組成一套風格包 |
